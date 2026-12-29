@@ -374,7 +374,7 @@ static bool start_server(const ModelInfo *m, int ctx, double temp) {
 
   if (access(model_path, R_OK) != 0) {
     status_err("Missing model file: %s", m->file);
-    if (strcmp(m->alias, "q4") != 0) {
+    if (strcmp(m->alias, MODELS[0].alias) != 0) {
       status_warn("Falling back to %s%s%s", ce(C_BOLD), MODELS[0].name,
                   ce(C_RESET));
       return start_server(&MODELS[0], MODELS[0].ctx, MODELS[0].temp);

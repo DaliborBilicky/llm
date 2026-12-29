@@ -2,4 +2,5 @@
 set -euo pipefail
 cd ~/llm/llama
 git pull
-cmake --build build --config Release -j 8
+cmake -B build -DGGML_VULKAN=ON -DCMAKE_BUILD_TYPE=Release
+cmake --build build -j 8
